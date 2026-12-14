@@ -147,6 +147,9 @@ local function ShouldFullAuraScan(updateInfo)
   if not WeakAuras.IsMidnight() then
     return updateInfo.isFullUpdate and true or false
   end
+  if issecretvalue(updateInfo.isFullUpdate) then
+    return true
+  end
   local ok, isFull = pcall(auraUpdateTestFull, updateInfo)
   if not ok then return true end
   return isFull
